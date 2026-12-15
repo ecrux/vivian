@@ -1,5 +1,3 @@
-import type { EliasProps } from '@/components/ui/elias-author-hero'
-
 /**
  * Todo el contenido de la landing vive aquí. Los textos marcados con TODO son de ejemplo:
  * reemplázalos por los datos reales de la campaña (partido, número en el tarjetón, redes).
@@ -28,6 +26,83 @@ export const SOCIALS = [
   { label: 'Facebook', href: 'https://www.facebook.com/' },
   { label: 'TikTok', href: 'https://www.tiktok.com/' },
   { label: 'WhatsApp', href: 'https://wa.me/' }
+]
+
+/**
+ * SEO, SEM y GEO. La URL pública se define con VITE_SITE_URL (ver .env.example); con ella se generan la URL
+ * canónica, las imágenes para redes, robots.txt, sitemap.xml y llms.txt al compilar.
+ */
+export const SEO = {
+  title: 'Vivian Baquero | Aspirante al Concejo de Villavicencio 2027',
+  description:
+    'Vivian Baquero aspira al Concejo de Villavicencio, Meta, en las elecciones de 2027. Conoce sus propuestas de empleo joven, educación, barrios seguros y concejo abierto, y súmate a la campaña.',
+  shareTitle: 'Vivian Baquero · Concejo de Villavicencio 2027',
+  shareDescription: 'Una ciudad que escucha, cuida y cumple. Conoce las propuestas de Vivian Baquero para Villavicencio y súmate.',
+  image: '/img/og-vivian.jpg',
+  imageAlt: 'Vivian Baquero, aspirante al Concejo de Villavicencio 2027',
+  keywords: [
+    'Vivian Baquero',
+    'Concejo de Villavicencio',
+    'candidatos al Concejo de Villavicencio 2027',
+    'elecciones Villavicencio 2027',
+    'concejal Villavicencio',
+    'elecciones Meta 2027'
+  ]
+}
+
+/** Cómo se hace el trabajo: la línea de tiempo de la sección Compromisos */
+export const COMMITMENTS = [
+  {
+    id: 'barrio',
+    when: 'Cada semana',
+    title: 'Oficina en el barrio',
+    text: 'Una jornada itinerante de atención para recibir solicitudes sin intermediarios.'
+  },
+  {
+    id: 'consulta',
+    when: 'Antes de votar',
+    title: 'Consulta ciudadana',
+    text: 'Los proyectos importantes se explican y se debaten con la comunidad antes de votarlos.'
+  },
+  {
+    id: 'cuentas',
+    when: 'Cada mes',
+    title: 'Rendición de cuentas',
+    text: 'Un informe público con lo hecho, lo pendiente y por qué. Con datos, en lenguaje claro.'
+  },
+  {
+    id: 'agenda',
+    when: 'Siempre',
+    title: 'Agenda y votos públicos',
+    text: 'Con quién me reúno y cómo voto, publicado para que cualquiera lo pueda revisar.'
+  }
+] as const
+
+/**
+ * Preguntas frecuentes: respuestas cortas y directas, pensadas para buscadores y asistentes de IA
+ * (ChatGPT, Gemini, Perplexity), que citan mejor un dato claro que un párrafo largo.
+ */
+export const FAQ = [
+  {
+    q: '¿Quién es Vivian Baquero?',
+    a: 'Vivian Baquero es aspirante al Concejo de Villavicencio, Meta, para las elecciones territoriales de 2027. Su campaña propone una política que se hace en los barrios: escuchar, cuidar y cumplir.'
+  },
+  {
+    q: '¿A qué cargo aspira Vivian Baquero?',
+    a: 'Vivian Baquero aspira a ser concejal de Villavicencio en las elecciones territoriales de Colombia de octubre de 2027.'
+  },
+  {
+    q: '¿Cuáles son las propuestas de Vivian Baquero para Villavicencio?',
+    a: 'Sus cuatro propuestas son: empleo joven y emprendimiento, educación y cultura cerca de casa, barrios seguros y bien conectados, y un Concejo abierto con rendición de cuentas mensual.'
+  },
+  {
+    q: '¿Cómo rendirá cuentas si llega al Concejo?',
+    a: 'Con un informe público de gestión cada mes, la agenda y los votos publicados, consultas ciudadanas antes de votar los proyectos importantes y una oficina itinerante en los barrios cada semana.'
+  },
+  {
+    q: '¿Cómo puedo apoyar la campaña de Vivian Baquero?',
+    a: 'Puedes inscribirte en el formulario «Súmate» de esta página como voluntaria o voluntario, testigo electoral, difundiendo en redes o abriendo tu casa para una reunión con vecinos.'
+  }
 ]
 
 /** Las propuestas se muestran como libros en el hero y como tarjetas en la sección de propuestas */
@@ -85,53 +160,3 @@ export const PROPOSALS = [
     points: ['Informe de gestión mensual', 'Agenda y votos publicados', 'Cabildos abiertos en los barrios']
   }
 ]
-
-export const HERO: EliasProps = {
-  brand: { name: CANDIDATE.first, href: '#top' },
-  navLinks: {
-    left: [
-      { label: 'Inicio', href: '#top', active: true },
-      { label: 'Quién soy', href: '#quien-soy' }
-    ],
-    right: [
-      { label: 'Propuestas', href: '#propuestas' },
-      { label: 'Compromisos', href: '#compromisos' }
-    ]
-  },
-  navCta: { label: 'Súmate', href: '#sumate' },
-  navStatus: { label: 'En campaña', detail: CANDIDATE.city },
-  name: { first: CANDIDATE.first, last: CANDIDATE.last },
-  intro: {
-    roles: ['Aspirante al Concejo', 'Villavicencio', 'Meta'],
-    headline: ['Una ciudad que', 'escucha, cuida', 'y cumple.'],
-    description:
-      'Aspiro al Concejo de Villavicencio para llevar la voz de los barrios a donde se toman las decisiones: trabajo en territorio y cuentas claras.'
-  },
-  portrait: {
-    src: '/img/vivian-hero.webp',
-    width: 854,
-    height: 1216,
-    alt: 'Vivian Baquero sonriendo, con los brazos cruzados y camisa lila'
-  },
-  books: PROPOSALS.map(({ id: _id, points: _points, ...book }) => book),
-  bookCard: { href: '#propuestas', open: 'Abrir', close: 'Cerrar y ver la siguiente propuesta:', folio: '1' },
-  letter: {
-    eyebrow: 'Carta a Villavicencio',
-    greeting: 'Querida Villavicencio,',
-    stamp: 'Firmado',
-    postmark: 'Mañana',
-    seal: 'V',
-    sealing: 'Sellado para mañana',
-    messages: [
-      'Voy a escuchar antes de votar: cada decisión pasará primero por el barrio.',
-      'Voy a rendir cuentas cada mes, con datos y sin excusas.',
-      'Voy a defender el primer empleo de nuestros jóvenes.',
-      'Voy a trabajar para que volver a casa de noche sea tranquilo.'
-    ],
-    counter: 'Compromiso'
-  },
-  socialLinks: SOCIALS.slice(0, 3),
-  theme: THEME,
-  labels: { locale: 'es-CO', nav: 'Principal', socials: 'Redes sociales', readAbout: 'Leer sobre' },
-  motion: { cursor: { readLabel: 'Abrir' } }
-}

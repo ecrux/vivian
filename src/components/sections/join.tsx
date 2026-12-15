@@ -6,6 +6,7 @@ import { EASE, Eyebrow, MaskedHeading, Reveal } from '@/components/motion/reveal
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { getAttribution, trackLead } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 const INTERESTS = ['Voluntariado', 'Testigo electoral', 'Difundir en redes', 'Reunión en mi casa']
@@ -34,7 +35,7 @@ export function Join() {
         const response = await fetch(ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...data, intereses: interests })
+          body: JSON.stringify({ ...data, intereses: interests, ...getAttribution() })
         })
 
         if (!response.ok) throw new Error(String(response.status))
@@ -42,6 +43,7 @@ export function Join() {
         await new Promise(resolve => setTimeout(resolve, 900))
       }
 
+      trackLead({ form: 'sumate', interests: interests.join(', ') })
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -52,7 +54,7 @@ export function Join() {
     <section id='sumate' className='relative overflow-hidden py-24 sm:py-32'>
       <div className='mx-auto grid max-w-[1360px] gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-20 lg:px-10'>
         <div className='relative'>
-          <Eyebrow index='04'>Súmate</Eyebrow>
+          <Eyebrow index='05'>Súmate</Eyebrow>
           <MaskedHeading text='Esta campaña la hacemos juntos' accent='juntos' className='text-[clamp(2.4rem,6vw,5rem)] leading-[0.92]' />
           <Reveal delay={0.15} className='mt-8 max-w-md text-lg leading-relaxed text-muted-foreground'>
             Déjanos tus datos y te contamos cómo ayudar desde tu barrio: tocando puertas, cuidando el voto o abriendo tu casa

@@ -1,21 +1,31 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f3ee" />
-    <title>Vivian Baquero · Concejo de Villavicencio</title>
-    <meta name="description" content="Vivian Baquero, aspirante al Concejo de Villavicencio, Meta. Una ciudad que escucha, cuida y cumple. Conoce sus propuestas y súmate." />
-    <meta property="og:title" content="Vivian Baquero · Concejo de Villavicencio" />
-    <meta property="og:description" content="Una ciudad que escucha, cuida y cumple. Conoce las propuestas y súmate." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/img/og-vivian.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" href="/img/vivian-hero.webp" type="image/webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Title, description, social cards and JSON-LD are written here at build time from src/data/campaign.ts (build/seo.ts) -->
+    <!--seo:head-->
+    <link rel="preload" as="image" href="/img/vivian-hero.webp" type="image/webp" fetchpriority="high" />
+    <style>
+      /* The crawler copy of the page: React replaces it on load, so it only shows if JavaScript never runs */
+      .seo-static {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem;
+        font: 1.05rem/1.6 system-ui, sans-serif;
+        color: #18131f;
+        background: #f6f3ee;
+        opacity: 0;
+        animation: seo-static-in 0s 2.5s forwards;
+      }
+      .seo-static h1 { font-size: 2.5rem; line-height: 1; color: #5b2be0; text-transform: uppercase; }
+      .seo-static img { width: 100%; max-width: 20rem; height: auto; }
+      @keyframes seo-static-in { to { opacity: 1; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--seo:content--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

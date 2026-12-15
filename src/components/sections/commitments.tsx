@@ -3,33 +3,11 @@ import { motion, useScroll, useSpring } from 'motion/react'
 import { CalendarCheck, FileText, MapPinned, MessagesSquare } from 'lucide-react'
 
 import { Eyebrow, MaskedHeading, Reveal } from '@/components/motion/reveal'
+import { COMMITMENTS } from '@/data/campaign'
 
-const STEPS = [
-  {
-    icon: MapPinned,
-    when: 'Cada semana',
-    title: 'Oficina en el barrio',
-    text: 'Una jornada itinerante de atención para recibir solicitudes sin intermediarios.'
-  },
-  {
-    icon: MessagesSquare,
-    when: 'Antes de votar',
-    title: 'Consulta ciudadana',
-    text: 'Los proyectos importantes se explican y se debaten con la comunidad antes de votarlos.'
-  },
-  {
-    icon: CalendarCheck,
-    when: 'Cada mes',
-    title: 'Rendición de cuentas',
-    text: 'Un informe público con lo hecho, lo pendiente y por qué. Con datos, en lenguaje claro.'
-  },
-  {
-    icon: FileText,
-    when: 'Siempre',
-    title: 'Agenda y votos públicos',
-    text: 'Con quién me reúno y cómo voto, publicado para que cualquiera lo pueda revisar.'
-  }
-]
+const ICONS = { barrio: MapPinned, consulta: MessagesSquare, cuentas: CalendarCheck, agenda: FileText }
+
+const STEPS = COMMITMENTS.map(step => ({ ...step, icon: ICONS[step.id] }))
 
 /** How the work gets done: a timeline whose line is drawn as the visitor scrolls through it */
 export function Commitments() {

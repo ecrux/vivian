@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment (ids and endpoints)
+.env
+.env.*
+!.env.example
