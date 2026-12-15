@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+/* Campaign palette — mirrors the hero's theme prop (src/data/campaign.ts) */
+:root {
+  --page: #f6f3ee;
+  --ink: #18131f;
+  --accent-brand: #5b2be0;
+  --muted-ink: #6f6878;
+  --paper: #ebe4f4;
+  --accent-soft: #a98bff;
+
+  --background: var(--page);
+  --foreground: var(--ink);
+  --primary: var(--accent-brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+  --muted: #ece7e0;
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--paper);
+  --accent-foreground: var(--ink);
+  --border: rgb(24 19 31 / 0.12);
+  --input: rgb(24 19 31 / 0.18);
+  --ring: var(--accent-brand);
+  --destructive: #d92d20;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-brand: var(--accent-brand);
+  --color-brand-soft: var(--accent-soft);
+  --color-paper: var(--paper);
+
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--accent-brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-brand);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* The hero names its body font 'Figtree'; the variable package registers it as 'Figtree Variable' */
+main[data-slot='elias'] .ea-hero {
+  --font-ea-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * The template was measured for a 5 + 6 letter name (ELIAS / MONROE). VIVIAN / BAQUERO run wider, so on the
+ * wide composition the two lines are set smaller and closer, keeping VIVIAN clear of the proposal carousel and
+ * BAQUERO clear of the introduction. The cut-out is narrower than the template's, so it moves slightly right.
+ */
+main[data-slot='elias'] .ea-hero .ea-name-first {
+  font-size: 25.4cqw;
+}
+
+main[data-slot='elias'] .ea-hero .ea-name-last {
+  font-size: 19.2cqw;
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  main[data-slot='elias'] .ea-hero .ea-canvas {
+    --ea-last-top: calc(var(--ea-top) + 238 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 386 * var(--ea-u));
+    --ea-portrait-left: max(100cqw - 1035 * var(--ea-u), 260px);
+  }
+
+  main[data-slot='elias'] .ea-hero .ea-name-first {
+    font-size: calc(246 * var(--ea-u));
+  }
+
+  main[data-slot='elias'] .ea-hero .ea-name-last {
+    font-size: calc(198 * var(--ea-u));
+  }
+}
