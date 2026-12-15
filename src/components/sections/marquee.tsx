@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 
-const WORDS = ['Escuchar', 'Cuidar', 'Cumplir', 'Concejo 2027', 'Vivian Baquero']
+const WORDS = ['Escuchar', 'Cuidar', 'Cumplir', 'Villavicencio', 'Concejo 2027', 'Vivian Baquero']
 
 /** An ink band with the campaign's three verbs running across it */
 export function Marquee() {

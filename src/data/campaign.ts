@@ -2,15 +2,15 @@ import type { EliasProps } from '@/components/ui/elias-author-hero'
 
 /**
  * Todo el contenido de la landing vive aquí. Los textos marcados con TODO son de ejemplo:
- * reemplázalos por los datos reales de la campaña (ciudad, partido, número en el tarjetón, redes).
+ * reemplázalos por los datos reales de la campaña (partido, número en el tarjetón, redes).
  */
 
 export const CANDIDATE = {
   first: 'Vivian',
   last: 'Baquero',
   office: 'Concejo',
-  // TODO: ciudad / municipio de la candidatura
-  city: 'nuestra ciudad',
+  city: 'Villavicencio',
+  region: 'Meta',
   election: 'Elecciones 2027'
 }
 
@@ -99,13 +99,13 @@ export const HERO: EliasProps = {
     ]
   },
   navCta: { label: 'Súmate', href: '#sumate' },
-  navStatus: { label: 'En campaña', detail: `${CANDIDATE.office} · ${CANDIDATE.election}` },
+  navStatus: { label: 'En campaña', detail: CANDIDATE.city },
   name: { first: CANDIDATE.first, last: CANDIDATE.last },
   intro: {
-    roles: ['Aspirante al Concejo', 'Comunidad', 'Gestión'],
+    roles: ['Aspirante al Concejo', 'Villavicencio', 'Meta'],
     headline: ['Una ciudad que', 'escucha, cuida', 'y cumple.'],
     description:
-      'Aspiro al Concejo para llevar la voz de los barrios a donde se toman las decisiones: con trabajo en territorio, cuentas claras y resultados que se puedan medir.'
+      'Aspiro al Concejo de Villavicencio para llevar la voz de los barrios a donde se toman las decisiones: trabajo en territorio y cuentas claras.'
   },
   portrait: {
     src: '/img/vivian-hero.webp',
@@ -116,8 +116,8 @@ export const HERO: EliasProps = {
   books: PROPOSALS.map(({ id: _id, points: _points, ...book }) => book),
   bookCard: { href: '#propuestas', open: 'Abrir', close: 'Cerrar y ver la siguiente propuesta:', folio: '1' },
   letter: {
-    eyebrow: 'Carta a mi ciudad',
-    greeting: 'Querida ciudad,',
+    eyebrow: 'Carta a Villavicencio',
+    greeting: 'Querida Villavicencio,',
     stamp: 'Firmado',
     postmark: 'Mañana',
     seal: 'V',

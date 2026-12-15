@@ -77,7 +77,7 @@ export function About() {
           <Reveal delay={0.15} className='mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-muted-foreground'>
             <p>
               Soy <strong className='font-semibold text-foreground'>Vivian Baquero</strong>. Creo en una política que se hace
-              caminando, escuchando y respondiendo. Quiero llegar al Concejo para que las decisiones sobre la ciudad se tomen
+              caminando, escuchando y respondiendo. Quiero llegar al Concejo para que las decisiones sobre Villavicencio se tomen
               con la gente, no a sus espaldas.
             </p>
             <p>

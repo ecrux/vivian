@@ -17,7 +17,7 @@ export function Proposals() {
         <div className='flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between'>
           <div>
             <Eyebrow index='02'>Propuestas</Eyebrow>
-            <MaskedHeading text='Cuatro apuestas para la ciudad' accent='Cuatro' className='text-[clamp(2.4rem,6vw,5rem)] leading-[0.92]' />
+            <MaskedHeading text='Cuatro apuestas para Villavicencio' accent='Cuatro' className='text-[clamp(2.4rem,6vw,5rem)] leading-[0.92]' />
           </div>
           <Reveal delay={0.1} className='max-w-sm text-muted-foreground'>
             Propuestas concretas, con metas que se pueden seguir mes a mes. Toca cada tarjeta para conocerla.

@@ -13,7 +13,7 @@ export function Footer() {
         <div className='flex flex-col gap-10 md:flex-row md:items-end md:justify-between'>
           <div>
             <p className='font-mono text-xs tracking-[0.2em] text-page/50 uppercase'>
-              {CANDIDATE.office} · {CANDIDATE.election}
+              {CANDIDATE.office} de {CANDIDATE.city} · {CANDIDATE.election}
             </p>
             <p className='mt-4 max-w-md text-2xl leading-snug font-medium'>
               Una ciudad que escucha, cuida y cumple. <span className='text-brand-soft'>Empieza en tu barrio.</span>
@@ -52,7 +52,7 @@ export function Footer() {
 
         <div className='flex flex-col gap-4 border-t border-page/10 py-6 text-xs text-page/45 sm:flex-row sm:items-center sm:justify-between'>
           <p>
-            © {new Date().getFullYear()} Campaña {CANDIDATE.first} {CANDIDATE.last} al {CANDIDATE.office}.
+            © {new Date().getFullYear()} Campaña {CANDIDATE.first} {CANDIDATE.last} al {CANDIDATE.office} de {CANDIDATE.city}, {CANDIDATE.region}.
           </p>
           <a href='#top' className='inline-flex items-center gap-2 transition-colors hover:text-page'>
             Volver arriba <ArrowUp className='size-3.5' />
